@@ -43,4 +43,35 @@ export class ArrowFunctions {
 
   desconto10Arrow = (preco: number) => preco - (preco * 0.1);
 
+
+  //Lambda e Callback
+
+  //Tá certo porém não é a melhor forma de fazer, pois o ideal é criar uma função que possa ser reutilizada, e não criar uma função anônima dentro do map.
+  //numeroArray = [2, 4, 6, 8];
+  //dobrarNumero = this.numeroArray.map(numero => numero * 2);
+
+  dobrarNumero(numeros: number[]): number[] {
+    return numeros.map(numero => numero * 2);
+  }
+
+  // filtrarNumerosPares(numeros: number[]): number[] {
+  //   var numerosPares = [];
+  //   for (let i = 0; i < numeros.length; i++) {
+  //     var numero = numeros[i];
+
+  //     (numero % 2 === 0) ? numerosPares.push(numero) : '';
+
+  //   }
+
+  //   return numerosPares;
+
+  // }
+
+  filtrarNumerosPares(numeros: number[]): number[] {
+
+    return numeros.filter(numero => numero % 2 === 0);
+
+  }
+
+
 }

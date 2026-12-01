@@ -41,4 +41,20 @@ describe('ArrowFunctions', () => {
     expect(component.desconto10(100)).toBe(90);
   });
 
+  it('deve retornar o dobro do array de numeros', () => {
+
+    const numeroArray = [2, 4, 6, 8];
+
+    expect(component.dobrarNumero(numeroArray)).toEqual([4, 8, 12, 16]);
+
+  });
+
+  it('deve retornar somente os numero pares', () => {
+
+    const numeros = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+    expect(component.filtrarNumerosPares(numeros)).toEqual([2, 4, 6, 8, 10]);
+
+  });
+
 });
