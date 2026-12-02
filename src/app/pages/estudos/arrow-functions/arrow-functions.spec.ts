@@ -57,4 +57,21 @@ describe('ArrowFunctions', () => {
 
   });
 
+  it('deve retornar numero maior que cinco', () => {
+
+    const numerosParaFiltrar = [1, 2, 4, 3, 6, 3, 7, 8, 9, 10];
+
+    expect(component.filtrarNumeroMaiorQueCinco(numerosParaFiltrar)).toBe(6);
+
+  });
+
+  it('deve retornar numero maior que cinco', () => {
+
+    const numerosParaFiltrar = [1, 2, 4, 3, 3];
+
+    expect(component.filtrarNumeroMaiorQueCinco(numerosParaFiltrar)).toBeUndefined();
+
+  });
+
+
 });

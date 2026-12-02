@@ -73,5 +73,13 @@ export class ArrowFunctions {
 
   }
 
+  filtrarNumeroMaiorQueCinco(numeros: number[]): number | undefined {
+
+    return numeros.find(numero => numero > 5);
+
+
+  }
+
+
 
 }
