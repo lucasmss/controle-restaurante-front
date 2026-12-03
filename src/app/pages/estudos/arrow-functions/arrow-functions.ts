@@ -80,6 +80,15 @@ export class ArrowFunctions {
 
   }
 
+  somarNumeros(numeros: number[]): number | undefined {
+
+    return numeros.reduce((acumulador, numerosAtual) => {
+
+      return acumulador + numerosAtual;
+    }, 0)
+
+  }
+
 
 
 }

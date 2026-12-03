@@ -73,5 +73,11 @@ describe('ArrowFunctions', () => {
 
   });
 
+  it('deve retornar a soma de todos os numeros do array', () => {
+    const numerosList = [2, 4, 6, 8];
+
+    expect(component.somarNumeros(numerosList)).toBe(20);
+  });
+
 
 });
