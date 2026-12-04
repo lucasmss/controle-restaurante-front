@@ -79,5 +79,16 @@ describe('ArrowFunctions', () => {
     expect(component.somarNumeros(numerosList)).toBe(20);
   });
 
+  it('deve retornar a soma de todos os pedidos', () => {
+
+    const itens = [
+      { produto: 'Café', preco: 8, quantidade: 2 },
+      { produto: 'Bolo', preco: 12, quantidade: 1 },
+      { produto: 'Suco', preco: 10, quantidade: 2 }
+    ];
+
+    expect(component.calcularTotalPedido(itens)).toBe(48);
+  });
+
 
 });

@@ -89,6 +89,15 @@ export class ArrowFunctions {
 
   }
 
+  calcularTotalPedido(itens: Array<{ quantidade: number; preco: number }>): number {
+
+    return itens.reduce((acumulador, item) => {
+
+      return acumulador + (item.quantidade * item.preco);
+
+    }, 0)
+
+  }
 
 
 }
