@@ -99,5 +99,25 @@ export class ArrowFunctions {
 
   }
 
+  calcularTotalPedidoForEach(itens: Array<{ quantidade: number, preco: number }>): number {
+
+    let total = 0;
+
+    let precoPedido = 0;
+
+    itens.forEach(item => {
+
+      precoPedido = (item.quantidade * item.preco)
+
+      total += precoPedido
+
+    })
+
+
+    return total;
+
+
+  }
+
 
 }
