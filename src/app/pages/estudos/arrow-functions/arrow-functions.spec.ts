@@ -100,5 +100,17 @@ describe('ArrowFunctions', () => {
     expect(component.calcularTotalPedidoForEach(itens)).toBe(48);
   });
 
+  it('deve retornar a quantidade de produtos ativos', () => {
+
+    const produtos = [
+      { nome: 'Café', ativo: true },
+      { nome: 'Bolo', ativo: false },
+      { nome: 'Suco', ativo: true },
+      { nome: 'Pão', ativo: true }
+    ];
+
+    expect(component.contarProdutosAtivos(produtos)).toBe(3);
+
+  });
 
 });

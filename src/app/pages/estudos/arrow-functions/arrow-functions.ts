@@ -119,5 +119,22 @@ export class ArrowFunctions {
 
   }
 
+  contarProdutosAtivos(produtos: Array<{ ativo: boolean }>): number {
+
+    let contador = 0;
+
+    produtos.forEach(item => {
+
+      if (item.ativo) {
+        contador++
+      }
+
+
+    })
+
+    return contador
+
+  }
+
 
 }
