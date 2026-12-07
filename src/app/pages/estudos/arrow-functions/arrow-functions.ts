@@ -136,5 +136,30 @@ export class ArrowFunctions {
 
   }
 
+  listarNomesProdutos(produtos: Array<{ nome: string }>): string[] {
+
+    return produtos.map(produtosName => produtosName.nome)
+
+  }
+
+  listarProdutosAtivos(produtos: Array<{ nome: string, ativo: boolean }>): Array<{ nome: string, ativo: boolean }> {
+    return produtos.filter(produtosAtivos => produtosAtivos.ativo);
+  }
+
+  listarProdutoMaiorQueNove(produtos: Array<{ nome: string, preco: number }>): { nome: string, preco: number } | undefined {
+
+    return produtos.find(produtoPrecoMaiorNove => produtoPrecoMaiorNove.preco > 9);
+
+  }
+
+  somarPrecosProdutos(produtos: Array<{ preco: number }>): number {
+
+    return produtos.reduce((acumulado, item) => {
+
+      return acumulado + item.preco
+    }, 0)
+
+  }
+
 
 }

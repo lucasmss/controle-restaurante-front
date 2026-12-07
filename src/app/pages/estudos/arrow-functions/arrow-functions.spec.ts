@@ -113,4 +113,54 @@ describe('ArrowFunctions', () => {
 
   });
 
+  it('deve retornar a lista de nomes dos produtos', () => {
+    const produtos = [
+      { nome: 'Café', preco: 8, ativo: true },
+      { nome: 'Bolo', preco: 12, ativo: false },
+      { nome: 'Suco', preco: 10, ativo: true },
+      { nome: 'Pão', preco: 5, ativo: true }
+    ];
+
+    expect(component.listarNomesProdutos(produtos)).toEqual(['Café', 'Bolo', 'Suco', 'Pão']);
+  });
+
+  it('deve retornar a lista de produtos ativos', () => {
+    const produtos = [
+      { nome: 'Café', preco: 8, ativo: true },
+      { nome: 'Bolo', preco: 12, ativo: false },
+      { nome: 'Suco', preco: 10, ativo: true },
+      { nome: 'Pão', preco: 5, ativo: true }
+    ];
+
+    expect(component.listarProdutosAtivos(produtos)).toEqual([
+      { nome: 'Café', preco: 8, ativo: true },
+      { nome: 'Suco', preco: 10, ativo: true },
+      { nome: 'Pão', preco: 5, ativo: true }
+    ]);
+  });
+
+  it('deve retornar o produto com preço maior que nove', () => {
+    const produtos = [
+      { nome: 'Café', preco: 8, ativo: true },
+      { nome: 'Bolo', preco: 12, ativo: false },
+      { nome: 'Suco', preco: 10, ativo: true },
+      { nome: 'Pão', preco: 5, ativo: true }
+    ];
+
+    expect(component.listarProdutoMaiorQueNove(produtos)).toEqual({ nome: 'Bolo', preco: 12, ativo: false });
+
+  });
+
+  it('deve retornar a soma dos preços dos produtos', () => {
+    const produtos = [
+      { nome: 'Café', preco: 8, ativo: true },
+      { nome: 'Bolo', preco: 12, ativo: false },
+      { nome: 'Suco', preco: 10, ativo: true },
+      { nome: 'Pão', preco: 5, ativo: true }
+    ];
+
+    expect(component.somarPrecosProdutos(produtos)).toBe(35);
+  });
+
+
 });
