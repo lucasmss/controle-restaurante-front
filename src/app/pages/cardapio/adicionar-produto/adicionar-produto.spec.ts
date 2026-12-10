@@ -14,6 +14,9 @@ describe('AdicionarProdutoComponent', () => {
   };
 
   beforeEach(async () => {
+
+    vi.clearAllMocks();
+
     await TestBed.configureTestingModule({
       imports: [AdicionarProdutoComponent],
       providers: [
@@ -64,29 +67,18 @@ describe('AdicionarProdutoComponent', () => {
       name: '',
       preco: 0,
       ativo: true
-    }
+    };
 
-    component.inserirProduto = [
-      {
-        codigo: 100,
-        name: 'Café Expresso',
-        preco: 8.50
-      }
-    ];
 
     const emitSpy = vi.spyOn(component.produtoAdicionado, 'emit');
 
     component.adicionarProduto();
 
-    expect(produtoServiceMock.postProduto).not.toHaveBeenCalledWith(produtoMock);
-    expect(emitSpy).toHaveBeenCalled();
+    expect(produtoServiceMock.postProduto).not.toHaveBeenCalled();
+
+    expect(emitSpy).not.toHaveBeenCalled();
 
 
   });
-
-
-
-
-
 
 });
