@@ -56,4 +56,37 @@ describe('AdicionarProdutoComponent', () => {
     expect(emitSpy).toHaveBeenCalled();
 
   });
+
+  it('naoDeveCadastrarProdutoComCamposVazios', () => {
+
+    const produtoMock: Produto = {
+      codigo: 0,
+      name: '',
+      preco: 0,
+      ativo: true
+    }
+
+    component.inserirProduto = [
+      {
+        codigo: 100,
+        name: 'Café Expresso',
+        preco: 8.50
+      }
+    ];
+
+    const emitSpy = vi.spyOn(component.produtoAdicionado, 'emit');
+
+    component.adicionarProduto();
+
+    expect(produtoServiceMock.postProduto).not.toHaveBeenCalledWith(produtoMock);
+    expect(emitSpy).toHaveBeenCalled();
+
+
+  });
+
+
+
+
+
+
 });

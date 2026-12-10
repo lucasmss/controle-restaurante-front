@@ -1,9 +1,8 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Produto } from '../../../models/produto.model';
 import { ProdutoService } from '../../../services/produto';
-import { of } from 'rxjs';
-import { vi } from 'vitest';
+import { Produto } from '../../../models/produto.model';
+
 
 @Component({
   imports: [FormsModule],
