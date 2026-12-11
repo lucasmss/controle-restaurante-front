@@ -73,4 +73,26 @@ describe('ProdutoService', () => {
 
   });
 
+  it('deveAtualizarProduto', () => {
+    const produtoMock: Produto = {
+      id: 10,
+      codigo: 100,
+      name: 'Café Expresso Atualizado',
+      preco: 10,
+      ativo: true
+    };
+
+    service.putProduto(produtoMock.id!, produtoMock).subscribe();
+
+    const requisicao = httpMock.expectOne(
+      `http://localhost:8080/produtos/${produtoMock.id}`
+    );
+
+    expect(requisicao.request.method).toBe('PUT');
+    expect(requisicao.request.body).toEqual(produtoMock);
+
+    requisicao.flush({});
+
+  });
+
 });
