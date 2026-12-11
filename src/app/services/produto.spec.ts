@@ -95,4 +95,25 @@ describe('ProdutoService', () => {
 
   });
 
+  it('deveDeletarProduto', () => {
+    const produtoMock: Produto = {
+      id: 10,
+      codigo: 100,
+      name: 'Café Expresso Atualizado',
+      preco: 10,
+      ativo: true
+    };
+
+    service.deleteProduto(produtoMock.id!).subscribe();
+
+    const requisicao = httpMock.expectOne(
+      `http://localhost:8080/produtos/${produtoMock.id}`
+    );
+
+    expect(requisicao.request.method).toBe('DELETE');
+
+    requisicao.flush({});
+
+  });
+
 });
