@@ -6,6 +6,7 @@ import {
 } from '@angular/common/http/testing';
 import { ProdutoService } from './produto';
 import { Produto } from '../models/produto.model';
+import { API_URL } from '../core/api-url';
 
 describe('ProdutoService', () => {
 
@@ -41,7 +42,7 @@ describe('ProdutoService', () => {
     });
 
     const requisicao = httpMock.expectOne(
-      'http://localhost:8080/produtos'
+      `${API_URL}/produtos`
     );
 
     expect(requisicao.request.method).toBe('GET');
@@ -63,7 +64,7 @@ describe('ProdutoService', () => {
     service.postProduto(produtoMock).subscribe();
 
     const requisicao = httpMock.expectOne(
-      'http://localhost:8080/produtos'
+      `${API_URL}/produtos`
     );
 
     expect(requisicao.request.method).toBe('POST');
@@ -85,7 +86,7 @@ describe('ProdutoService', () => {
     service.putProduto(produtoMock.id!, produtoMock).subscribe();
 
     const requisicao = httpMock.expectOne(
-      `http://localhost:8080/produtos/${produtoMock.id}`
+      `${API_URL}/produtos/${produtoMock.id}`
     );
 
     expect(requisicao.request.method).toBe('PUT');
@@ -107,7 +108,7 @@ describe('ProdutoService', () => {
     service.deleteProduto(produtoMock.id!).subscribe();
 
     const requisicao = httpMock.expectOne(
-      `http://localhost:8080/produtos/${produtoMock.id}`
+      `${API_URL}/produtos/${produtoMock.id}`
     );
 
     expect(requisicao.request.method).toBe('DELETE');
